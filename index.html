@@ -1,9 +1,10 @@
 
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>X Fanity</title>
   <meta name="description" content="Image viewer">
   <link rel="icon" href="/images/favicon.png">
@@ -15,45 +16,36 @@
 
     body {
       margin: 0;
-      padding: 0;
+      min-height: 100vh;
       background: #111;
       color: #fff;
       font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
-    header {
-      padding: 18px 15px;
-      text-align: center;
-      background: #181818;
-    }
-
-    .logo {
-      color: #fff;
-      font-size: 25px;
-      font-weight: bold;
-      text-decoration: none;
-    }
-
-    .container {
+    main {
       width: 100%;
-      max-width: 760px;
-      margin: 25px auto;
-      padding: 15px;
+      max-width: 900px;
+      padding: 25px 15px;
+      flex: 1;
+      text-align: center;
     }
 
     .image-wrapper {
       position: relative;
       width: 100%;
-      background: #000;
+      display: none;
       overflow: hidden;
+      border-radius: 8px;
+      background: #222;
     }
 
-    #image {
+    .image-wrapper img {
       display: block;
       width: 100%;
       height: auto;
-      max-height: 90vh;
-      object-fit: contain;
       filter: blur(2px);
       transform: scale(1.02);
     }
@@ -65,147 +57,119 @@
       align-items: center;
       justify-content: center;
       text-decoration: none;
+      cursor: pointer;
     }
 
     .play-button {
-      width: 90px;
-      height: 90px;
+      width: 78px;
+      height: 78px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.92);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 25px rgba(0, 0, 0, 0.4);
+      background: rgba(0, 0, 0, 0.7);
+      border: 3px solid #fff;
+      position: relative;
     }
 
     .play-button::after {
       content: "";
-      margin-left: 8px;
-      border-top: 18px solid transparent;
-      border-bottom: 18px solid transparent;
-      border-left: 27px solid #111;
+      position: absolute;
+      top: 50%;
+      left: 54%;
+      transform: translate(-50%, -50%);
+      border-top: 15px solid transparent;
+      border-bottom: 15px solid transparent;
+      border-left: 23px solid #fff;
     }
 
     #status {
-      text-align: center;
-      margin-top: 15px;
-      color: #ccc;
+      color: #aaa;
+      margin: 20px 0;
     }
 
     footer {
-      text-align: center;
+      width: 100%;
       padding: 20px;
-      color: #888;
+      text-align: center;
+      color: #777;
       font-size: 13px;
-    }
-
-    @media (max-width: 600px) {
-      .container {
-        margin: 10px auto;
-        padding: 10px;
-      }
-
-      .play-button {
-        width: 75px;
-        height: 75px;
-      }
-
-      .play-button::after {
-        border-top-width: 15px;
-        border-bottom-width: 15px;
-        border-left-width: 23px;
-      }
     }
   </style>
 </head>
 
 <body>
 
-  <header>
-    <a class="logo" href="/">X Fanity</a>
-  </header>
+  <main>
+    <div id="status">Loading image...</div>
 
-  <main class="container">
-    <div class="image-wrapper">
-      <img id="image" alt="Image" style="display:none;">
+    <div class="image-wrapper" id="imageWrapper">
+      <img id="mainImage" alt="Image">
 
       <a
         class="play-overlay"
         href="https://ryfweb.com/4/3a0286218576009cb55386c6414785e6"
         target="_blank"
-        rel="noopener"
+        rel="noopener noreferrer"
         aria-label="Buka halaman iklan"
       >
         <span class="play-button"></span>
       </a>
     </div>
-
-    <div id="status">Memuat gambar...</div>
   </main>
 
-  <footer>
-    © X Fanity
-  </footer>
+  <footer>© X Fanity</footer>
 
-  <!-- IMAGE LOADER -->
   <script>
-  (function () {
-    "use strict";
+    (function () {
+      "use strict";
 
-    const IMAGE_CDN = "https://cdn.aceimg.com/";
-    const image = document.getElementById("image");
-    const status = document.getElementById("status");
-    const params = new URLSearchParams(window.location.search);
-    const IMAGE_ID = params.get("id");
+      const IMAGE_CDN = "https://cdn.aceimg.com/";
+      const params = new URLSearchParams(window.location.search);
+      const imageId = params.get("id");
 
-    if (!IMAGE_ID || !/^[a-zA-Z0-9_-]{1,100}$/.test(IMAGE_ID)) {
-      status.textContent = "ID gambar tidak valid.";
-      return;
-    }
+      const image = document.getElementById("mainImage");
+      const wrapper = document.getElementById("imageWrapper");
+      const status = document.getElementById("status");
 
-    image.onload = function () {
-      image.style.display = "block";
-      status.textContent = "";
-    };
-
-    image.onerror = function () {
-      image.style.display = "none";
-      status.textContent = "Gambar gagal dimuat.";
-    };
-
-    image.src = IMAGE_CDN + encodeURIComponent(IMAGE_ID) + ".png";
-  })();
-  </script>
-
-  <!-- POPUNDER HANDLER -->
-  <script>
-  (function () {
-    "use strict";
-
-    const targetUrl =
-      "https://ryfweb.com/4/3a0286218576009cb55386c6414785e6";
-
-    function popunderHandler() {
-      const popup = window.open(targetUrl, "_blank");
-
-      if (!popup) {
-        console.log("Pop-up diblokir oleh browser.");
+      if (!imageId || !/^[a-zA-Z0-9_-]{1,100}$/.test(imageId)) {
+        status.textContent = "Image not found.";
+        return;
       }
-    }
 
-    window.addEventListener("load", function () {
-      setTimeout(function () {
-        popunderHandler();
-      }, 1000);
-    });
+      image.onload = function () {
+        wrapper.style.display = "block";
+        status.style.display = "none";
+      };
 
-  })();
+      image.onerror = function () {
+        status.textContent = "Unable to load image.";
+      };
+
+      image.src = IMAGE_CDN + encodeURIComponent(imageId) + ".png";
+    })();
   </script>
 
-  <!-- HISTATS -->
+  <!-- Redirect ke halaman iklan setelah 1 detik -->
+  <script>
+    (function () {
+      "use strict";
+
+      const targetUrl =
+        "https://ryfweb.com/4/3a0286218576009cb55386c6414785e6";
+
+      function popunderHandler() {
+        window.location.href = targetUrl;
+      }
+
+      window.addEventListener("load", function () {
+        setTimeout(function () {
+          popunderHandler();
+        }, 1000);
+      });
+    })();
+  </script>
+
+  <!-- Histats -->
   <script type="text/javascript">
     var _Hasync = _Hasync || [];
-
     _Hasync.push(['Histats.start', '1,5046462,4,0,0,0,00010000']);
     _Hasync.push(['Histats.fasi', '1']);
     _Hasync.push(['Histats.track_hits', '']);
