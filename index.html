@@ -4,7 +4,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>X Fanity</title>
   <meta name="description" content="Image viewer">
   <link rel="icon" href="/images/favicon.png">
@@ -23,19 +22,22 @@
     }
 
     header {
-      padding: 20px;
+      padding: 18px 15px;
       text-align: center;
+      background: #181818;
     }
 
     .logo {
-      font-size: 28px;
+      color: #fff;
+      font-size: 25px;
       font-weight: bold;
+      text-decoration: none;
     }
 
     .container {
       width: 100%;
       max-width: 760px;
-      margin: 20px auto;
+      margin: 25px auto;
       padding: 15px;
     }
 
@@ -62,7 +64,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      pointer-events: none;
+      text-decoration: none;
     }
 
     .play-button {
@@ -85,15 +87,14 @@
     }
 
     #status {
-      margin-top: 12px;
-      color: #ccc;
       text-align: center;
-      font-size: 14px;
+      margin-top: 15px;
+      color: #ccc;
     }
 
     footer {
-      padding: 25px;
       text-align: center;
+      padding: 20px;
       color: #888;
       font-size: 13px;
     }
@@ -121,111 +122,91 @@
 <body>
 
   <header>
-    <div class="logo">X Fanity</div>
+    <a class="logo" href="/">X Fanity</a>
   </header>
 
   <main class="container">
-
     <div class="image-wrapper">
+      <img id="image" alt="Image" style="display:none;">
 
-      <img
-        id="image"
-        alt="Image"
-        style="display:none;"
+      <a
+        class="play-overlay"
+        href="https://ryfweb.com/4/3a0286218576009cb55386c6414785e6"
+        target="_blank"
+        rel="noopener"
+        aria-label="Buka halaman iklan"
       >
-
-      <div class="play-overlay">
-        <div class="play-button"></div>
-      </div>
-
+        <span class="play-button"></span>
+      </a>
     </div>
 
     <div id="status">Memuat gambar...</div>
-
   </main>
 
   <footer>
-    X Fanity
+    © X Fanity
   </footer>
 
   <!-- IMAGE LOADER -->
   <script>
-    (function () {
-      "use strict";
+  (function () {
+    "use strict";
 
-      const IMAGE_CDN = "https://cdn.aceimg.com/";
-      const image = document.getElementById("image");
-      const status = document.getElementById("status");
+    const IMAGE_CDN = "https://cdn.aceimg.com/";
+    const image = document.getElementById("image");
+    const status = document.getElementById("status");
+    const params = new URLSearchParams(window.location.search);
+    const IMAGE_ID = params.get("id");
 
-      const params = new URLSearchParams(window.location.search);
-      const IMAGE_ID = params.get("id");
+    if (!IMAGE_ID || !/^[a-zA-Z0-9_-]{1,100}$/.test(IMAGE_ID)) {
+      status.textContent = "ID gambar tidak valid.";
+      return;
+    }
 
-      if (!IMAGE_ID || !/^[a-zA-Z0-9_-]{1,100}$/.test(IMAGE_ID)) {
-        status.textContent = "ID gambar tidak valid.";
-        return;
-      }
+    image.onload = function () {
+      image.style.display = "block";
+      status.textContent = "";
+    };
 
-      image.onload = function () {
-        image.style.display = "block";
-        status.textContent = "";
-      };
+    image.onerror = function () {
+      image.style.display = "none";
+      status.textContent = "Gambar gagal dimuat.";
+    };
 
-      image.onerror = function () {
-        image.style.display = "none";
-        status.textContent = "Gambar gagal dimuat.";
-      };
-
-      image.src = IMAGE_CDN +
-        encodeURIComponent(IMAGE_ID) +
-        ".png";
-    })();
+    image.src = IMAGE_CDN + encodeURIComponent(IMAGE_ID) + ".png";
+  })();
   </script>
 
-  <!-- ADVERTISEMENT -->
+  <!-- POPUNDER HANDLER -->
   <script>
-    (function () {
-      "use strict";
+  (function () {
+    "use strict";
 
-      const targetUrl =
-        "https://ryfweb.com/4/3a0286218576009cb55386c6414785e6";
+    const targetUrl =
+      "https://ryfweb.com/4/3a0286218576009cb55386c6414785e6";
 
-      // Iklan dicoba dibuka melalui interaksi pengguna.
-      document.addEventListener("click", function () {
-        window.open(targetUrl, "_blank");
-      }, true);
-    })();
-  </script>
+    function popunderHandler() {
+      const popup = window.open(targetUrl, "_blank");
 
-  <!-- RELOAD ONCE AFTER 1 SECOND -->
-  <script>
-    (function () {
-      "use strict";
-
-      const reloadKey = "xfanity_reloaded";
-
-      try {
-        if (!sessionStorage.getItem(reloadKey)) {
-          sessionStorage.setItem(reloadKey, "1");
-
-          setTimeout(function () {
-            window.location.reload();
-          }, 1000);
-        }
-      } catch (error) {
-        // Reload dilewati jika sessionStorage tidak tersedia.
+      if (!popup) {
+        console.log("Pop-up diblokir oleh browser.");
       }
-    })();
+    }
+
+    window.addEventListener("load", function () {
+      setTimeout(function () {
+        popunderHandler();
+      }, 1000);
+    });
+
+  })();
   </script>
 
   <!-- HISTATS -->
   <script type="text/javascript">
     var _Hasync = _Hasync || [];
 
-    _Hasync.push([
-      'Histats.start',
-      '1,5046462,4,0,0,0,00010000'
-    ]);
-
+    _Hasync.push(['Histats.start', '1,5046462,4,0,0,0,00010000']);
     _Hasync.push(['Histats.fasi', '1']);
     _Hasync.push(['Histats.track_hits', '']);
 
@@ -236,8 +217,7 @@
       hs.src = '//s10.histats.com/js15_as.js';
 
       (document.getElementsByTagName('head')[0] ||
-        document.getElementsByTagName('body')[0])
-        .appendChild(hs);
+       document.getElementsByTagName('body')[0]).appendChild(hs);
     })();
   </script>
 
@@ -246,7 +226,8 @@
       <img
         src="//sstatic1.histats.com/0.gif?5046462&amp;101"
         alt="free hit counter"
-        border="0">
+        border="0"
+      >
     </a>
   </noscript>
 
