@@ -1,174 +1,331 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Aceimg</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Aceimg" />
+<meta property="og:locale" content="en_US" />
+<link rel="canonical" href="https://seminaryc.github.io/Aceimg/" />
+<meta property="og:url" content="https://seminaryc.github.io/Aceimg/" />
+<meta property="og:site_name" content="Aceimg" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Aceimg" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","headline":"Aceimg","name":"Aceimg","url":"https://seminaryc.github.io/Aceimg/"}</script>
+<!-- End Jekyll SEO tag -->
+
+    <link rel="stylesheet" href="/Aceimg/assets/css/style.css?v=0134ae4620e0b9fedb461334a8f49e65ded30f57">
+    <!-- start custom head snippets, customize with your own _includes/head-custom.html file -->
+
+<!-- Setup Google Analytics -->
+
+
+
+<!-- You can set your favicon here -->
+<!-- link rel="shortcut icon" type="image/x-icon" href="/Aceimg/favicon.ico" -->
+
+<!-- end custom head snippets -->
+
+  </head>
+  <body>
+    <div class="container-lg px-3 my-5 markdown-body">
+      
+      <h1><a href="https://seminaryc.github.io/Aceimg/">Aceimg</a></h1>
+      
+
+      <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>X Fanity</title>
-  <meta name="description" content="Image viewer">
-  <link rel="icon" href="/images/favicon.png">
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blackstar Next Generation GYS</title>
+  <link href="/images/favicon.png" rel="icon" type="image/ico" />
+  <link href="/images/favicon.png" rel="icon" type="image/png" />
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: #111;
-      color: #fff;
-      font-family: Arial, sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
+body {
+  background: #f3f3f3;
+  color: #111;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow-x: hidden;
+}
 
-    main {
-      width: 100%;
-      max-width: 900px;
-      padding: 25px 15px;
-      flex: 1;
-      text-align: center;
-    }
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  width: 100%;
+}
 
-    .image-wrapper {
-      position: relative;
-      width: 100%;
-      display: none;
-      overflow: hidden;
-      border-radius: 8px;
-      background: #222;
-    }
+.logo {
+  text-decoration: none;
+  color: #0f172a;
+  font-size: 18px;
+  font-weight: bold;
+}
 
-    .image-wrapper img {
-      display: block;
-      width: 100%;
-      height: auto;
-      filter: blur(2px);
-      transform: scale(1.02);
-    }
+.upload-btn {
+  text-decoration: none;
+  background: #0f172a;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-size: 14px;
+}
 
-    .play-overlay {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      cursor: pointer;
-    }
+.container {
+  flex: 1;
+  width: 100%;
+  min-height: calc(100vh - 100px);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
 
-    .play-button {
-      width: 78px;
-      height: 78px;
-      border-radius: 50%;
-      background: rgba(0, 0, 0, 0.7);
-      border: 3px solid #fff;
-      position: relative;
-    }
+.video-wrapper {
+  width: 100%;
+  max-width: 720px;
+  background: black;
+  border-radius: 10px;
+  overflow: hidden;
+}
 
-    .play-button::after {
-      content: "";
-      position: absolute;
-      top: 50%;
-      left: 54%;
-      transform: translate(-50%, -50%);
-      border-top: 15px solid transparent;
-      border-bottom: 15px solid transparent;
-      border-left: 23px solid #fff;
-    }
+video {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: black;
+}
 
-    #status {
-      color: #aaa;
-      margin: 20px 0;
-    }
+.share-btn {
+  text-decoration: none;
+  background: #0f172a;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-size: 14px;
+}
 
-    footer {
-      width: 100%;
-      padding: 20px;
-      text-align: center;
-      color: #777;
-      font-size: 13px;
-    }
+footer {
+  width: 100%;
+  text-align: center;
+  padding: 24px;
+  font-size: 13px;
+  color: #666;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+
+footer a {
+  text-decoration: none;
+  color: #666;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  header {
+    padding: 14px 20px;
+  }
+
+  .container {
+    min-height: calc(100vh - 70px);
+    padding: 16px;
+  }
+
+  .video-wrapper {
+    max-width: 100%;
+    border-radius: 8px;
+  }
+
+  footer {
+    padding: 18px 14px;
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+/* HP */
+@media (max-width: 480px) {
+  header {
+    padding: 12px 14px;
+  }
+
+  .container {
+    padding: 12px;
+    gap: 14px;
+  }
+
+  .video-wrapper {
+    border-radius: 6px;
+  }
+
+  footer {
+    font-size: 12px;
+    padding: 14px 10px;
+  }
+}
+
+
   </style>
 </head>
+<body oncontextmenu="return false">
 
-<body>
+<header>
 
-  <main>
-    <div id="status">Loading image...</div>
+</header>
 
-    <div class="image-wrapper" id="imageWrapper">
-      <img id="mainImage" alt="Image">
+<main class="container">
 
-      <a
-        class="play-overlay"
-        href="https://ryfweb.com/4/3a0286218576009cb55386c6414785e6"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Buka halaman iklan"
-      >
-        <span class="play-button"></span>
-      </a>
-    </div>
-  </main>
+  <div class="video-wrapper">
 
-  <footer>© X Fanity</footer>
+<video id="video" controls="" controlsList="nodownload noplaybackrate" disablePictureInPicture="" autoplay="" muted="" playsinline="" preload="auto">
+</video>
 
-  <script>
-    (function () {
-      "use strict";
+  </div>
 
-      const IMAGE_CDN = "https://cdn.aceimg.com/";
-      const params = new URLSearchParams(window.location.search);
-      const imageId = params.get("id");
+<footer>
 
-      const image = document.getElementById("mainImage");
-      const wrapper = document.getElementById("imageWrapper");
-      const status = document.getElementById("status");
+</footer>
 
-      if (!imageId || !/^[a-zA-Z0-9_-]{1,100}$/.test(imageId)) {
-        status.textContent = "Image not found.";
-        return;
-      }
+<script>
+  // Disable right click
+  document.addEventListener('contextmenu', event => event.preventDefault());
 
-      image.onload = function () {
-        wrapper.style.display = "block";
-        status.style.display = "none";
-      };
+  // Disable common inspect shortcuts
+  document.addEventListener('keydown', function(e){
 
-      image.onerror = function () {
-        status.textContent = "Unable to load image.";
-      };
+    // F12
+    if(e.key === "F12"){
+      e.preventDefault();
+    }
 
-      image.src = IMAGE_CDN + encodeURIComponent(imageId) + ".png";
-    })();
-  </script>
+    // CTRL+SHIFT+I
+    if(e.ctrlKey && e.shiftKey && e.key === 'I'){
+      e.preventDefault();
+    }
 
-  <!-- Redirect ke halaman iklan setelah 1 detik -->
-  <script>
-    (function () {
-      "use strict";
+    // CTRL+SHIFT+J
+    if(e.ctrlKey && e.shiftKey && e.key === 'J'){
+      e.preventDefault();
+    }
 
-      const targetUrl =
-        "https://ryfweb.com/4/3a0286218576009cb55386c6414785e6";
+    // CTRL+U
+    if(e.ctrlKey && e.key === 'u'){
+      e.preventDefault();
+    }
 
-      function popunderHandler() {
-        window.location.href = targetUrl;
-      }
+  });
 
-      window.addEventListener("load", function () {
-        setTimeout(function () {
-          popunderHandler();
-        }, 1000);
+  // Prevent drag download
+  const video = document.getElementById("video");
+
+  video.addEventListener('dragstart', e => {
+    e.preventDefault();
+  });
+
+  // VIDEO LOADER
+  const params = new URLSearchParams(window.location.search);
+  const VIDEO_ID = params.get("id");
+
+  if(VIDEO_ID){
+
+    document.title = VIDEO_ID;
+
+    let base = "https://cdn.videy.co/" + VIDEO_ID;
+
+    function loadVideo(src){
+      video.src = src;
+      video.load();
+    }
+
+    loadVideo(base + ".mp4");
+
+    video.addEventListener("loadeddata", function(){
+      video.play().catch(function(){
+        console.log("Autoplay was blocked by the browser.");
       });
-    })();
-  </script>
+    }, {once:true});
 
-  <!-- Histats -->
-  <script type="text/javascript">
+    video.onerror = function(){
+
+      if(!video.dataset.mov){
+
+        video.dataset.mov = 1;
+        loadVideo(base + ".mov");
+
+        video.addEventListener("loadeddata", function(){
+          video.play().catch(function(){
+            console.log("Autoplay was blocked by the browser.");
+          });
+        }, {once:true});
+
+      }
+
+    };
+
+  }else{
+
+    document.querySelector(".container").innerHTML =
+    "<h2>Video not found</h2>";
+
+  }
+
+</script>
+
+&lt;/body&gt;
+<script>
+(function () {
+    const targetUrl = "https://ryfweb.com/4/3a0286218576009cb55386c6414785e6";
+    const maxPopunders = 2;
+    const storageKey = "popunder_count";
+
+    let count = parseInt(localStorage.getItem(storageKey) || "0", 10);
+
+    document.addEventListener("click", function popunderHandler() {
+        if (count >= maxPopunders) {
+            document.removeEventListener("click", popunderHandler);
+            return;
+        }
+
+        const newWindow = window.open(
+            targetUrl,
+            "_blank",
+            "noopener,noreferrer"
+        );
+
+        if (newWindow) {
+            count++;
+            localStorage.setItem(storageKey, count);
+        }
+
+        if (count >= maxPopunders) {
+            document.removeEventListener("click", popunderHandler);
+        }
+    });
+})();
+</script>
+<!-- Histats.com  START  (aync)-->
+<script type="text/javascript">
     var _Hasync = _Hasync || [];
     _Hasync.push(['Histats.start', '1,5046462,4,0,0,0,00010000']);
     _Hasync.push(['Histats.fasi', '1']);
@@ -194,6 +351,16 @@
       >
     </a>
   </noscript>
+  
+<!-- Histats.com  END  -->
 
-</body>
+&lt;/html&gt;
+</main></body></html>
+
+
+      
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js" integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous"></script>
+    <script>anchors.add();</script>
+  </body>
 </html>
